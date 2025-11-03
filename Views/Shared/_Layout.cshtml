@@ -1,0 +1,39 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - Final_Project_ASP</title>
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/Final_Project_ASP.styles.css" asp-append-version="true" />
+</head>
+<body class="bg-gray-100">
+    <header class="bg-white shadow p-4">
+        <div class="container mx-auto flex justify-between">
+            <div class="text-xl font-bold"><a asp-controller="Home" asp-action="Index">University</a></div>
+            <nav class="space-x-4">
+                <a asp-controller="Students" asp-action="Index" class="text-blue-600">Студенти</a>
+                <a asp-controller="Courses" asp-action="Index" class="text-blue-600">Курси</a>
+                <a asp-controller="Instructors" asp-action="Index" class="text-blue-600">Викладачі</a>
+                <a asp-controller="Enrollments" asp-action="Create" class="text-blue-600">Зарахувати студента</a>
+            </nav>
+        </div>
+    </header>
+    <div class="container">
+        <main class="container mx-auto mt-6">
+            @RenderBody()
+        </main>
+    </div>
+
+    <footer class="border-top footer text-muted">
+        <div class="container">
+            &copy; 2025 - Final_Project_ASP - <a asp-area="" asp-controller="Home" asp-action="Privacy">Privacy</a>
+        </div>
+    </footer>
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="~/js/site.js" asp-append-version="true"></script>
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

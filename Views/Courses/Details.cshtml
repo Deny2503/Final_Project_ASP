@@ -1,0 +1,15 @@
+﻿@model Final_Project_ASP.CourseDetailsViewModel
+@{
+    ViewData["Title"] = Model.Course.Title;
+    var course = Model.Course;
+}
+
+<h1 class="text-2xl font-bold mb-4">@course.Title</h1>
+<p class="mb-2">@course.Description</p>
+<p class="mb-2">Кредити: @course.Credits</p>
+<p class="mb-4">Викладач: @course.Instructor?.FirstName @course.Instructor?.LastName</p>
+
+<h3 class="text-xl font-semibold mb-2">Студенти (@Model.StudentCount)</h3>
+@await Html.PartialAsync("_StudentList", course.Enrollments?.Select(e => e.Student) ?? Enumerable.Empty<Final_Project_ASP.Models.Student>())
+
+<a asp-controller="Enrollments" asp-action="Create" class="mt-4 inline-block bg-green-600 text-white px-3 py-1 rounded">Зарахувати студента</a>

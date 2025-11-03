@@ -1,0 +1,62 @@
+﻿@model IEnumerable<Final_Project_ASP.Models.Course>
+@{
+    ViewData["Title"] = "Курси";
+    var instructors = ViewBag.Instructors as List<Final_Project_ASP.Models.Instructor> ?? new();
+    var filter = ViewBag.Filter as Final_Project_ASP.CourseFilterViewModel ?? new();
+}
+
+<h1 class="text-2xl font-bold mb-4">Курси</h1>
+
+<form method="get" class="mb-4 flex items-center space-x-3">
+    <select name="InstructorId" class="border p-2">
+        <option value="">-- Всі викладачі --</option>
+        @foreach (var ins in instructors)
+        {
+            if (filter.InstructorId == ins.Id)
+            {
+                <option value="@ins.Id" selected>@ins.FirstName @ins.LastName</option>
+            }
+            else
+            {
+                <option value="@ins.Id">@ins.FirstName @ins.LastName</option>
+            }
+        }
+    </select>
+
+    <input type="number"
+           name="MinStudents"
+           value="@(filter.MinStudents ?? 0)"
+           min="0"
+           class="border p-2 w-32" />
+
+    <button class="bg-blue-600 text-white px-3 py-1 rounded">Фільтрувати</button>
+
+    <a asp-action="Create" class="ml-3 text-green-600">+ Додати курс</a>
+</form>
+
+
+<table class="min-w-full bg-white">
+    <thead>
+        <tr>
+            <th class="px-4 py-2">Назва</th>
+            <th class="px-4 py-2">Викладач</th>
+            <th class="px-4 py-2">Кредити</th>
+            <th class="px-4 py-2">К-ть студентів</th>
+            <th class="px-4 py-2">Дії</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var c in Model)
+        {
+            <tr class="border-t">
+                <td class="px-4 py-2">@c.Title</td>
+                <td class="px-4 py-2">@c.Instructor?.FirstName @c.Instructor?.LastName</td>
+                <td class="px-4 py-2">@c.Credits</td>
+                <td class="px-4 py-2">@c.Enrollments?.Count ?? 0</td>
+                <td class="px-4 py-2">
+                    <a asp-action="Details" asp-route-id="@c.Id" class="text-blue-600">Деталі</a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

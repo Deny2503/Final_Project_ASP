@@ -1,0 +1,14 @@
+﻿@model IEnumerable<Final_Project_ASP.Models.Student>
+@{
+    ViewData["Title"] = "Студенти";
+}
+
+<h1 class="text-2xl font-bold mb-4">Студенти</h1>
+
+<form method="get" class="mb-4">
+    <input type="text" name="search" value="@ViewBag.Search" placeholder="Пошук за ім'ям або email" class="border p-2 mr-2" />
+    <button class="bg-blue-600 text-white px-3 py-1 rounded">Пошук</button>
+    <a asp-action="Create" class="ml-3 text-green-600">+ Додати студента</a>
+</form>
+
+@await Html.PartialAsync("_StudentList", Model)

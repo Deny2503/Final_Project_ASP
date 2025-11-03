@@ -1,0 +1,35 @@
+﻿@model Final_Project_ASP.StudentCreateEditViewModel
+@{
+    ViewData["Title"] = "Додати студента";
+}
+<h2 class="text-xl font-bold mb-4">Додати студента</h2>
+
+<form asp-action="Create" method="post" class="bg-white p-4 rounded shadow">
+    <div class="mb-2">
+        <label asp-for="FirstName" class="block"></label>
+        <input asp-for="FirstName" class="border p-2 w-full" />
+        <span asp-validation-for="FirstName" class="text-red-500"></span>
+    </div>
+    <div class="mb-2">
+        <label asp-for="LastName" class="block"></label>
+        <input asp-for="LastName" class="border p-2 w-full" />
+        <span asp-validation-for="LastName" class="text-red-500"></span>
+    </div>
+    <div class="mb-2">
+        <label asp-for="Email" class="block"></label>
+        <input asp-for="Email" class="border p-2 w-full" />
+        <span asp-validation-for="Email" class="text-red-500"></span>
+    </div>
+    <div class="mb-2">
+        <label asp-for="DateOfBirth" class="block"></label>
+        <input asp-for="DateOfBirth" type="date" class="border p-2" />
+        <span asp-validation-for="DateOfBirth" class="text-red-500"></span>
+    </div>
+
+    <button type="submit" class="bg-green-600 text-white px-4 py-2 rounded">Зберегти</button>
+    <a asp-action="Index" class="ml-3">Назад</a>
+</form>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

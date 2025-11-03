@@ -1,0 +1,26 @@
+﻿@model IEnumerable<Final_Project_ASP.Models.Student>
+
+<table class="min-w-full bg-white">
+    <thead>
+        <tr>
+            <th class="px-4 py-2">Ім'я</th>
+            <th class="px-4 py-2">Прізвище</th>
+            <th class="px-4 py-2">Email</th>
+            <th class="px-4 py-2">Дії</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var s in Model)
+        {
+            <tr class="border-t">
+                <td class="px-4 py-2">@s.FirstName</td>
+                <td class="px-4 py-2">@s.LastName</td>
+                <td class="px-4 py-2">@s.Email</td>
+                <td class="px-4 py-2">
+                    <a asp-controller="Students" asp-action="Edit" asp-route-id="@s.Id" class="text-yellow-600 mr-2">Редагувати</a>
+                    <a asp-controller="Students" asp-action="Delete" asp-route-id="@s.Id" class="text-red-600">Видалити</a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

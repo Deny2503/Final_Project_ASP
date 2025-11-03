@@ -1,0 +1,26 @@
+﻿@model Final_Project_ASP.Models.Enrollment
+@{
+    ViewData["Title"] = "Зарахувати студента";
+}
+
+<h2 class="text-xl font-bold mb-4">Зарахувати студента</h2>
+
+<form asp-action="Create" method="post" class="bg-white p-4 rounded shadow">
+    <div class="mb-2">
+        <label>Студент</label>
+        <select asp-for="StudentId" asp-items="ViewBag.Students" class="border p-2 w-full"></select>
+    </div>
+
+    <div class="mb-2">
+        <label>Курс</label>
+        <select asp-for="CourseId" asp-items="ViewBag.Courses" class="border p-2 w-full"></select>
+    </div>
+
+    <div class="mb-2">
+        <label>Оцінка</label>
+        <input asp-for="Grade" class="border p-2 w-full" />
+    </div>
+
+    <button class="bg-green-600 text-white px-3 py-1 rounded">Зарахувати</button>
+    <a asp-controller="Courses" asp-action="Index" class="ml-3">Назад</a>
+</form>
